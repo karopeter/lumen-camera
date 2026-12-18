@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from 'react';
-import { Aperture, Search, User, ShoppingBag, Menu, X, Truck } from "lucide-react";
+import { Aperture, Search, User, ShoppingBag, Menu, X } from "lucide-react";
 
 type NavLink = {
   label: string;
@@ -151,5 +151,5 @@ export default function Header() {
         </div>
      </header>
     </>
-   )
+   );
 }
