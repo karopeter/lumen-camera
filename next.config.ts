@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  images: { remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }] },
   partialPrefetching: true,
   turbopack: {
     rules: {
