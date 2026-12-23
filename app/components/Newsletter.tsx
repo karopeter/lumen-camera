@@ -1,6 +1,14 @@
 "use client";
+import { z } from "zod";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+import { Form } from "./ui/form";
 import { useState } from "react";
 import { Mail, Send, CheckCircle2, Tag, Sparkles, Camera } from "lucide-react";
+
+const newsletterSchema = z.object({
+   email: z.email("Enter a valid email address."),
+});
 
 const perks = [
   { icon: Tag, label: "10% off first order" },
@@ -9,13 +17,7 @@ const perks = [
 ];
 
 export default function Newsletter() {
-  const [email, setEmail] = useState<string>("");
   const [sent, setSent] = useState<boolean>(false);
-
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (email.trim()) setSent(true);
-  }
 
   return (
     <section className="mx-auto max-w-6xl px-4 pb-16 pt-4">
@@ -42,30 +44,39 @@ export default function Newsletter() {
               <span className="font-semibold">Thanks for subscribing!</span>
             </div>
           ) : (
-            <form
-              onSubmit={handleSubmit}
-              className="mt-8 flex w-full flex-col gap-3 sm:flex-row"
-            >
-              <div className="relative flex-1">
-                <Mail className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  aria-label="Email address"
-                  className="w-full rounded-full border border-stone-700 bg-stone-800 py-3.5 pl-12 pr-5 text-stone-100 placeholder:text-stone-500 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30"
-                />
-              </div>
-              <button
-                type="submit"
-                className="flex items-center justify-center gap-2 rounded-full bg-orange-600 px-7 py-3.5 font-semibold text-white transition hover:bg-orange-500"
-              >
-                Subscribe
-                <Send className="h-4 w-4" />
-              </button>
-            </form>
+          <Form
+           schema={newsletterSchema}
+           defaultValues={{ email: "" }}
+           onSubmit={() => setSent(true)}
+           className="mt-8 flex w-full flex-col gap-3 sm:flex-row"
+          >
+            {({ register, formState: { errors } }) => (
+              <>
+               <div className="flex-1">
+                <div className="relative">
+                  <Mail className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500" />
+                  <Input
+                    {...register("email")}
+                    type="email"
+                    placeholder="you@mailnator.com"
+                    aria-label="Email address"
+                    className="rounded-full border-stone-700 bg-stone-800 py-3.5 pl-12 pr-5 text-stone-100 placeholder:text-stone-500" 
+                  />
+                </div>
+                {errors.email && (
+                  <p role="alert" className="mt-2 text-left text-sm text-red-400">{errors.email.message}</p>
+                )}
+               </div>
+               <Button
+                 type="submit"
+                 className="flex items-center justify-center gap-2 rounded-full bg-orange-600 px-7 py-3.5 font-semibold text-white hover:bg-orange-500 sm:self-start"
+               >
+                 Subscribe 
+                 <Send className="h-4 w-4" />
+               </Button>
+              </>
+            )}
+          </Form>
           )}
 
           <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-stone-400">

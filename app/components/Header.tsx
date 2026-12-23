@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from 'react';
-import { Aperture, Search, User, ShoppingBag, Menu, X } from "lucide-react";
+import { Aperture, Search,  ShoppingBag, Menu, X } from "lucide-react";
+import ThemeToggle from './ThemeToggle';
+import AccountMenu from './AccountMenu';
 
 type NavLink = {
   label: string;
@@ -25,6 +27,7 @@ export default function Header() {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
    }, []);
 
 
@@ -90,12 +93,8 @@ export default function Header() {
        >
          <Search className="h-5 w-5" />
        </button>
-       <button
-        aria-label='Account'
-        className="hidden h-10 w-10 place-items-center rounded-full text-stone-300 transition hover:bg-white/10 hover:text-white sm:grid"
-       >
-        <User className='h-5 w-5' />
-       </button>
+       <ThemeToggle className="text-stone-300 hover:bg-white/10 hover:text-white" />
+       <AccountMenu />
        <a
         href="#"
         aria-label="Cart, 0 items"
