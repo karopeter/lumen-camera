@@ -1,22 +1,13 @@
 "use client";
 import { useEffect, useState } from 'react';
+import { Button } from './ui/button';
+import { HeaderBar } from './ui/header-bar';
+import { NavBar } from './ui/nav-bar';
 import { Aperture, Search,  ShoppingBag, Menu, X } from "lucide-react";
+import { links } from '@/lib/nav-links';
 import ThemeToggle from './ThemeToggle';
 import AccountMenu from './AccountMenu';
 
-type NavLink = {
-  label: string;
-  href: string;
-  badge?: string;
-};
-
-const links: NavLink[] = [
-  { label: "Cameras", href: "#" },
-  { label: "Lenses", href: "#" },
-  { label: "Accessories", href: "#" },
-  { label: "Deals", href: "#", badge: "Sale" },
-  { label: "Support", href: "#" },
-];
 
 export default function Header() {
    const [open, setOpen] = useState<boolean>(false);
@@ -40,9 +31,9 @@ export default function Header() {
       </p>
      </div>
 
-     <header
-      className={`sticky top-0 z-30 border-b border-white/10 bg-stone-900/90 text-stone-100 backdrop-blur-md transition-shadow ${
-       scrolled ? "shadow-lg shadow-black/20" : ""
+     <HeaderBar
+      className={`border-b border-white/10 bg-stone-900/90 text-stone-100 backdrop-blur-md transition-shadow ${
+        scrolled ? "shadow-lg shadow-black/20" : ""
       }`}
      >
     <div className='mx-auto flex max-w-6xl items-center justify-between px-4 py-3'>
@@ -55,7 +46,7 @@ export default function Header() {
       </a>
 
       {/* Desktop Nav */}
-      <nav className="hidden items-center gap-1 md:flex">
+      <NavBar className="hidden items-center gap-1 md:flex">
        {links.map((l) => {
        const isActive = active === l.label;
 
@@ -83,16 +74,16 @@ export default function Header() {
           </a>
          )
        })}
-      </nav>
+      </NavBar>
 
       {/* Actions */}
       <div className="flex items-center gap-1">
-       <button
+       <Button
         aria-label="Search"
         className="grid h-10 w-10 place-items-center rounded-full text-stone-300 transition hover:bg-white/10 hover:text-white"
        >
          <Search className="h-5 w-5" />
-       </button>
+       </Button>
        <ThemeToggle className="text-stone-300 hover:bg-white/10 hover:text-white" />
        <AccountMenu />
        <a
@@ -104,13 +95,13 @@ export default function Header() {
           0
         </span>
       </a>
-      <button
+      <Button
         className="ml-1 grid h-10 w-10 place-items-center rounded-full bg-white/5 ring-1 ring-white/10 md:hidden"
         onClick={() => setOpen(!open)}
         aria-label="Toggle menu"
         aria-expanded={open}>
          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-      </button>
+      </Button>
       </div>
     </div>
 
@@ -121,7 +112,7 @@ export default function Header() {
             open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
           }`}
         >
-          <nav className="overflow-hidden">
+          <NavBar className="overflow-hidden">
             <div className="flex flex-col gap-1 border-t border-white/10 px-4 py-4">
               {links.map((l) => (
                 <a
@@ -146,9 +137,9 @@ export default function Header() {
                 </a>
               ))}
             </div>
-          </nav>
+          </NavBar>
         </div>
-     </header>
+     </HeaderBar>
     </>
    );
 }

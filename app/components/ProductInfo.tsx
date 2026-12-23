@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/utils";
+import { Button } from "./ui/button";
 
 export default function ProductInfo({ product }: { product: Product }) {
   const [qty, setQty] = useState<number>(1);
@@ -42,27 +43,28 @@ export default function ProductInfo({ product }: { product: Product }) {
 
       <div className="mt-8 flex flex-wrap gap-3">
         <div className="flex items-center rounded-full border border-line bg-surface text-ink">
-          <button
+          <Button
             className="px-4 py-3"
             onClick={() => setQty(Math.max(1, qty - 1))}
             aria-label="Decrease quantity"
           >
             −
-          </button>
+          </Button>
            <span className="w-6 text-center">{qty}</span>
-           <button
+           <Button
             className="px-4 py-3"
             onClick={() => setQty(qty + 1)}
+            disabled={qty >= product.stock}
             aria-label="Increase quantity"
            >
             +
-           </button>
+           </Button>
         </div>
-        <button
+        <Button
           className="flex-1 rounded-full bg-orange-600 px-8 py-3 font-semibold text-white transition hover:bg-stone-900 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-orange-600"
          disabled={product.stock === 0}>
           Add to Cart
-      </button>
+      </Button>
       </div>    
       <p  className={`mt-3 text-sm ${product.stock > 0 ? "text-green-700" : "text-red-600"}`}>
          {product.stock > 0 ? "● In stock, ships within 24 hours" : "● Out of stock"}

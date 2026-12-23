@@ -1,6 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
+import { Button } from "./ui/button";
 
 export default function ThemeToggle({
   className = "text-muted hover:bg-ink/10 hover:text-ink",
@@ -28,13 +29,13 @@ function toggle() {
   if (dark === null) return <div className="h-10 w-10" />;
 
   return (
-    <button
+    <Button
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Light mode" : "Dark mode"}
-      className={`grid h-10 w-10 place-items-center rounded-full transition ${className}`}
+      className={`grid h-10 w-10 place-items-center rounded-full ${className}`}
     >
       {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-    </button>
+    </Button>
   );
 }
